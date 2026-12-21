@@ -13,7 +13,7 @@ set(BUILD_GMOCK OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
 set(TEST_SOURCES
-    dummy.cpp
+    utilities_test.cpp
 )
 
 add_executable(agmath_tests ${TEST_SOURCES})
