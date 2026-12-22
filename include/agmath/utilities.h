@@ -153,11 +153,6 @@ inline constexpr float Remap(float value, float oldMin, float oldMax, float newM
 
 inline constexpr float MoveTowards(float current, float target, float maxDelta) noexcept
 {
-	if (maxDelta < 0.0f)
-	{
-		maxDelta = 0.0f;
-	}
-
 	float delta = target - current;
 	if (Abs(delta) <= maxDelta)
 	{
