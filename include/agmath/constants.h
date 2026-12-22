@@ -7,7 +7,7 @@ namespace agmath
 {
 
 inline constexpr float Epsilon = 1e-6f;
-inline constexpr float EpsilonSqLength = Epsilon * Epsilon;
+inline constexpr float EpsilonSquared = Epsilon * Epsilon;
 inline constexpr float Infinity = std::numeric_limits<float>::infinity();
 inline constexpr float NaN = std::numeric_limits<float>::quiet_NaN();
 
