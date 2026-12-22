@@ -91,6 +91,7 @@ inline constexpr int Mod(int a, int m) noexcept
 inline float Mod(float a, float m) noexcept
 {
 	float r = std::fmod(a, m);
+
 	if (r < 0.0f)
 	{
 		r += m;
@@ -154,6 +155,7 @@ inline constexpr float Remap(float value, float oldMin, float oldMax, float newM
 inline constexpr float MoveTowards(float current, float target, float maxDelta) noexcept
 {
 	float delta = target - current;
+
 	if (Abs(delta) <= maxDelta)
 	{
 		return target;
@@ -202,6 +204,7 @@ inline constexpr int ClosestPowerOfTwo(int x) noexcept
 
 	int next = NextPowerOfTwo(x);
 	int prev = next >> 1;
+
 	if (x - prev < next - x)
 	{
 		return prev;
