@@ -1,27 +1,60 @@
 #include <iostream>
-#include <agmath/utilities.h>
+#include <agmath/vector2.h>
 
 int main()
 {
-	std::cout << "PI = " << agmath::PI << '\n';
-	std::cout << "Deg2Rad = " << agmath::Deg2Rad << '\n';
-	std::cout << "Abs(-3.5f) = " << agmath::Abs(-3.5f) << '\n';
-	std::cout << "Clamp(15, 0, 10) = " << agmath::Clamp(15.0f, 0.0f, 10.0f) << '\n';
-	std::cout << "Clamp01(1.5f) = " << agmath::Clamp01(1.5f) << '\n';
-	std::cout << "IsNearlyEqual(1, 1 + 1e-7f) = " << agmath::IsNearlyEqual(1.0f, 1.0f + 1e-7f) << '\n';
-	std::cout << "Mod(-7, 3) = " << agmath::Mod(-7, 3) << '\n';
-	std::cout << "PingPong(7, 5) = " << agmath::PingPong(7.0f, 5.0f) << '\n';
-	std::cout << "WrapAngle(270) = " << agmath::WrapAngle(270.0f) << '\n';
-	std::cout << "DeltaAngle(170, -170) = " << agmath::DeltaAngle(170.0f, -170.0f) << '\n';
-	std::cout << "Lerp(0, 100, 0.25) = " << agmath::Lerp(0.0f, 100.0f, 0.25f) << '\n';
-	std::cout << "SmoothStep(0, 100, 0.5) = " << agmath::SmoothStep(0.0f, 100.0f, 0.5f) << '\n';
-	std::cout << "RoundToInt(2.5f) = " << agmath::RoundToInt(2.5f) << '\n';
-	std::cout << "Snap(7.3f, 0.5f) = " << agmath::Snap(7.3f, 0.5f) << '\n';
-	std::cout << "Pow(2, 10) = " << agmath::Pow(2.0f, 10.0f) << '\n';
-	std::cout << "Sqrt(16) = " << agmath::Sqrt(16.0f) << '\n';
-	std::cout << "Sin(HalfPI) = " << agmath::Sin(agmath::HalfPI) << '\n';
-	std::cout << "Log2(8) = " << agmath::Log2(8.0f) << '\n';
-	std::cout << "NextPowerOfTwo(5) = " << agmath::NextPowerOfTwo(5) << '\n';
+	agmath::Vector2 a{ 3.0f, 4.0f };
+	agmath::Vector2 b{ 1.0f, 2.0f };
+	std::cout << "a = (" << a.x << ", " << a.y << ")\n";
+
+	agmath::Vector2 sum = a + b;
+	std::cout << "a + b = (" << sum.x << ", " << sum.y << ")\n";
+	std::cout << "a * 2 = (" << (a * 2.0f).x << ", " << (a * 2.0f).y << ")\n";
+	std::cout << "-a = (" << (-a).x << ", " << (-a).y << ")\n";
+
+	std::cout << "Length(a) = " << a.Length() << '\n';
+	std::cout << "LengthSquared = " << a.LengthSquared() << '\n';
+
+	agmath::Vector2 n = a.GetNormalized();
+	std::cout << "Normalized(a) = (" << n.x << ", " << n.y << ")\n";
+	std::cout << "IsNormalized = " << n.IsNormalized() << '\n';
+
+	std::cout << "a == a = " << (a == a) << '\n';
+	std::cout << "IsNearlyEqual = " << a.IsNearlyEqual(a) << '\n';
+	std::cout << "IsNearlyZero = " << a.IsNearlyZero() << '\n';
+
+	agmath::Vector2 absV = agmath::Vector2{ -3.0f, -4.0f }.GetAbs();
+	std::cout << "GetAbs(-3,-4) = (" << absV.x << ", " << absV.y << ")\n";
+
+	std::cout << "Dot(a, b) = " << agmath::Dot(a, b) << '\n';
+	std::cout << "Cross(a, b) = " << agmath::Cross(a, b) << '\n';
+
+	std::cout << "Distance(a, b) = " << agmath::Distance(a, b) << '\n';
+
+	agmath::Vector2 xAxis{ 1.0f, 0.0f };
+	agmath::Vector2 yAxis{ 0.0f, 1.0f };
+	std::cout << "Angle(x, y) = " << agmath::Angle(xAxis, yAxis) << '\n';
+	std::cout << "SignedAngle(x, y) = " << agmath::SignedAngle(xAxis, yAxis) << '\n';
+
+	agmath::Vector2 perp = agmath::Perpendicular(a);
+	std::cout << "Perpendicular(a) = (" << perp.x << ", " << perp.y << ")\n";
+
+	agmath::Vector2 dir{ 1.0f, -1.0f };
+	agmath::Vector2 normal{ 0.0f, 1.0f };
+	agmath::Vector2 reflected = agmath::Reflect(dir, normal);
+	std::cout << "Reflect((1,-1),(0,1)) = (" << reflected.x << ", " << reflected.y << ")\n";
+
+	agmath::Vector2 projected = agmath::Project(a, xAxis);
+	std::cout << "Project(a, xAxis) = (" << projected.x << ", " << projected.y << ")\n";
+
+	agmath::Vector2 lerped = agmath::Lerp(a, b, 0.5f);
+	std::cout << "Lerp(a, b, 0.5) = (" << lerped.x << ", " << lerped.y << ")\n";
+
+	agmath::Vector2 moved = agmath::MoveTowards(a, b, 1.0f);
+	std::cout << "MoveTowards(a, b, 1) = (" << moved.x << ", " << moved.y << ")\n";
+
+	agmath::Vector2 clamped = agmath::ClampLength(a, 2.0f);
+	std::cout << "ClampLength(a, 2) = (" << clamped.x << ", " << clamped.y << ")\n";
 
 	return 0;
 }
