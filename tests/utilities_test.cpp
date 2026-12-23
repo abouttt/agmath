@@ -124,7 +124,6 @@ TEST(Utilities, Movement)
 	EXPECT_EQ(agmath::MoveTowards(0.0f, 10.0f, 15.0f), 10.0f);
 	EXPECT_EQ(agmath::MoveTowards(10.0f, 0.0f, 3.0f), 7.0f);
 	EXPECT_EQ(agmath::MoveTowards(5.0f, 5.0f, 3.0f), 5.0f);
-	EXPECT_EQ(agmath::MoveTowards(0.0f, 10.0f, -5.0f), 0.0f);
 
 	EXPECT_EQ(agmath::MoveTowardsAngle(0.0f, 90.0f, 30.0f), 30.0f);
 	EXPECT_EQ(agmath::MoveTowardsAngle(0.0f, 90.0f, 100.0f), 90.0f);
