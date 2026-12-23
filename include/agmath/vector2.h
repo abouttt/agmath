@@ -13,6 +13,13 @@ struct Vector2
 	float x = 0.0f;
 	float y = 0.0f;
 
+	static const Vector2 Zero;
+	static const Vector2 One;
+	static const Vector2 Up;
+	static const Vector2 Down;
+	static const Vector2 Left;
+	static const Vector2 Right;
+
 	const float& operator[](int index) const
 	{
 		switch (index)
@@ -146,7 +153,7 @@ struct Vector2
 
 		if (lenSq <= agmath::EpsilonSquared)
 		{
-			return Vector2{ 0.0f, 0.0f };
+			return Zero;
 		}
 
 		return *this * agmath::InvSqrt(lenSq);
@@ -191,6 +198,13 @@ struct Vector2
 	}
 };
 
+inline constexpr Vector2 Vector2::Zero{ 0.0f, 0.0f };
+inline constexpr Vector2 Vector2::One{ 1.0f, 1.0f };
+inline constexpr Vector2 Vector2::Up{ 0.0f, 1.0f };
+inline constexpr Vector2 Vector2::Down{ 0.0f, -1.0f };
+inline constexpr Vector2 Vector2::Left{ -1.0f, 0.0f };
+inline constexpr Vector2 Vector2::Right{ 1.0f, 0.0f };
+
 inline constexpr float Cross(const Vector2& a, const Vector2& b) noexcept
 {
 	return a.x * b.y - a.y * b.x;
@@ -234,7 +248,7 @@ inline constexpr Vector2 Project(const Vector2& v, const Vector2& normal) noexce
 
 	if (normalLenSq <= agmath::EpsilonSquared)
 	{
-		return Vector2{ 0.0f, 0.0f };
+		return Vector2::Zero;
 	}
 
 	return normal * (Dot(v, normal) / normalLenSq);
