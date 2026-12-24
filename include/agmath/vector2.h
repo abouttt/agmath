@@ -205,14 +205,14 @@ inline constexpr Vector2 Vector2::Down{ 0.0f, -1.0f };
 inline constexpr Vector2 Vector2::Left{ -1.0f, 0.0f };
 inline constexpr Vector2 Vector2::Right{ 1.0f, 0.0f };
 
-inline constexpr float Cross(const Vector2& a, const Vector2& b) noexcept
-{
-	return a.x * b.y - a.y * b.x;
-}
-
 inline constexpr float Dot(const Vector2& a, const Vector2& b) noexcept
 {
 	return a.x * b.x + a.y * b.y;
+}
+
+inline constexpr float Cross(const Vector2& a, const Vector2& b) noexcept
+{
+	return a.x * b.y - a.y * b.x;
 }
 
 inline float Distance(const Vector2& a, const Vector2& b) noexcept
