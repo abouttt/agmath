@@ -1,5 +1,5 @@
 #include <gtest/gtest.h>
-#include <agmath/Vector2Int.h>
+#include <agmath/vector2int.h>
 
 TEST(Vector2Int, Construction)
 {
@@ -10,13 +10,22 @@ TEST(Vector2Int, Construction)
 	agmath::Vector2Int v{ 3, 4 };
 	EXPECT_EQ(v.x, 3);
 	EXPECT_EQ(v.y, 4);
+
+	EXPECT_EQ(agmath::Vector2Int::Zero, (agmath::Vector2Int{ 0, 0 }));
+	EXPECT_EQ(agmath::Vector2Int::One, (agmath::Vector2Int{ 1, 1 }));
+	EXPECT_EQ(agmath::Vector2Int::Up, (agmath::Vector2Int{ 0, 1 }));
+	EXPECT_EQ(agmath::Vector2Int::Down, (agmath::Vector2Int{ 0, -1 }));
+	EXPECT_EQ(agmath::Vector2Int::Left, (agmath::Vector2Int{ -1, 0 }));
+	EXPECT_EQ(agmath::Vector2Int::Right, (agmath::Vector2Int{ 1, 0 }));
+
+	constexpr agmath::Vector2Int c{ 1, 2 };
+	static_assert(c.x == 1 && c.y == 2, "Vector2Int should be constexpr-constructible");
 }
 
 TEST(Vector2Int, Operators)
 {
 	agmath::Vector2Int a{ 1, 2 };
 	agmath::Vector2Int b{ 3, 4 };
-	agmath::Vector2Int zero;
 
 	EXPECT_EQ(a[0], 1);
 	EXPECT_EQ(a[1], 2);
@@ -113,7 +122,6 @@ TEST(Vector2Int, Length)
 	EXPECT_FLOAT_EQ(zero.Length(), 0.0f);
 	EXPECT_FLOAT_EQ(xUnit.Length(), 1.0f);
 	EXPECT_FLOAT_EQ(yUnit.Length(), 1.0f);
-
 	EXPECT_FLOAT_EQ(big.Length(), 100000.0f);
 }
 
@@ -140,7 +148,10 @@ TEST(Vector2Int, ComponentWise)
 	EXPECT_EQ(maxV.x, 3);
 	EXPECT_EQ(maxV.y, 5);
 
-	agmath::Vector2Int clamped = agmath::Clamp(agmath::Vector2Int{ 5, -1 }, agmath::Vector2Int{ 0, 0 }, agmath::Vector2Int{ 3, 3 });
+	agmath::Vector2Int clamped = agmath::Clamp(
+		agmath::Vector2Int{ 5, -1 },
+		agmath::Vector2Int{ 0, 0 },
+		agmath::Vector2Int{ 3, 3 });
 	EXPECT_EQ(clamped.x, 3);
 	EXPECT_EQ(clamped.y, 0);
 
@@ -180,12 +191,13 @@ TEST(Vector2Int, Distance)
 TEST(Vector2Int, Geometry)
 {
 	agmath::Vector2Int v{ 3, 4 };
+	agmath::Vector2Int xUnit{ 1, 0 };
 
 	agmath::Vector2Int perp = agmath::Perpendicular(v);
 	EXPECT_EQ(perp.x, -4);
 	EXPECT_EQ(perp.y, 3);
 
-	agmath::Vector2Int perpX = agmath::Perpendicular(agmath::Vector2Int::Right);
+	agmath::Vector2Int perpX = agmath::Perpendicular(xUnit);
 	EXPECT_EQ(perpX.x, 0);
 	EXPECT_EQ(perpX.y, 1);
 }

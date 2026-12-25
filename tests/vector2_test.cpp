@@ -10,13 +10,22 @@ TEST(Vector2, Construction)
 	agmath::Vector2 v{ 3.0f, 4.0f };
 	EXPECT_FLOAT_EQ(v.x, 3.0f);
 	EXPECT_FLOAT_EQ(v.y, 4.0f);
+
+	EXPECT_EQ(agmath::Vector2::Zero, (agmath::Vector2{ 0.0f, 0.0f }));
+	EXPECT_EQ(agmath::Vector2::One, (agmath::Vector2{ 1.0f, 1.0f }));
+	EXPECT_EQ(agmath::Vector2::Up, (agmath::Vector2{ 0.0f, 1.0f }));
+	EXPECT_EQ(agmath::Vector2::Down, (agmath::Vector2{ 0.0f, -1.0f }));
+	EXPECT_EQ(agmath::Vector2::Left, (agmath::Vector2{ -1.0f, 0.0f }));
+	EXPECT_EQ(agmath::Vector2::Right, (agmath::Vector2{ 1.0f, 0.0f }));
+
+	constexpr agmath::Vector2 c{ 1.0f, 2.0f };
+	static_assert(c.x == 1.0f && c.y == 2.0f, "Vector2 should be constexpr-constructible");
 }
 
 TEST(Vector2, Operators)
 {
 	agmath::Vector2 a{ 1.0f, 2.0f };
 	agmath::Vector2 b{ 3.0f, 4.0f };
-	agmath::Vector2 zero;
 
 	EXPECT_FLOAT_EQ(a[0], 1.0f);
 	EXPECT_FLOAT_EQ(a[1], 2.0f);
@@ -101,7 +110,7 @@ TEST(Vector2, Operators)
 
 	EXPECT_TRUE(d.IsNearlyEqual(e));
 	EXPECT_FALSE(d.IsNearlyEqual(f));
-	EXPECT_TRUE(zero.IsNearlyZero());
+	EXPECT_TRUE(agmath::Vector2::Zero.IsNearlyZero());
 	EXPECT_FALSE(d.IsNearlyZero());
 }
 
@@ -130,16 +139,17 @@ TEST(Vector2, Length)
 
 TEST(Vector2, Normalize)
 {
-	agmath::Vector2 n = agmath::Vector2{ 3.0f, 4.0f }.GetNormalized();
+	agmath::Vector2 v{ 3.0f, 4.0f };
+	agmath::Vector2 n = v.GetNormalized();
+
 	EXPECT_FLOAT_EQ(n.x, 0.6f);
 	EXPECT_FLOAT_EQ(n.y, 0.8f);
 	EXPECT_TRUE(n.IsNormalized());
 
-	agmath::Vector2 zero = agmath::Vector2{ 0.0f, 0.0f }.GetNormalized();
+	agmath::Vector2 zero = agmath::Vector2::Zero.GetNormalized();
 	EXPECT_FLOAT_EQ(zero.x, 0.0f);
 	EXPECT_FLOAT_EQ(zero.y, 0.0f);
 
-	agmath::Vector2 v{ 3.0f, 4.0f };
 	v.Normalize();
 	EXPECT_FLOAT_EQ(v.x, 0.6f);
 	EXPECT_FLOAT_EQ(v.y, 0.8f);
@@ -172,7 +182,10 @@ TEST(Vector2, ComponentWise)
 	EXPECT_FLOAT_EQ(maxV.x, 3.0f);
 	EXPECT_FLOAT_EQ(maxV.y, 5.0f);
 
-	agmath::Vector2 clamped = agmath::Clamp(agmath::Vector2{ 5.0f, -1.0f }, agmath::Vector2{ 0.0f, 0.0f }, agmath::Vector2{ 3.0f, 3.0f });
+	agmath::Vector2 clamped = agmath::Clamp(
+		agmath::Vector2{ 5.0f, -1.0f },
+		agmath::Vector2{ 0.0f, 0.0f },
+		agmath::Vector2{ 3.0f, 3.0f });
 	EXPECT_FLOAT_EQ(clamped.x, 3.0f);
 	EXPECT_FLOAT_EQ(clamped.y, 0.0f);
 
@@ -246,7 +259,6 @@ TEST(Vector2, Angle)
 	agmath::Vector2 xAxis{ 1.0f, 0.0f };
 	agmath::Vector2 yAxis{ 0.0f, 1.0f };
 	agmath::Vector2 negXAxis{ -1.0f, 0.0f };
-	agmath::Vector2 negYAxis{ 0.0f, -1.0f };
 	agmath::Vector2 zero;
 
 	EXPECT_NEAR(agmath::Angle(xAxis, yAxis), 90.0f, 1e-4f);
@@ -254,6 +266,15 @@ TEST(Vector2, Angle)
 	EXPECT_NEAR(agmath::Angle(xAxis, xAxis), 0.0f, 1e-4f);
 	EXPECT_FLOAT_EQ(agmath::Angle(xAxis, zero), 0.0f);
 	EXPECT_FLOAT_EQ(agmath::Angle(zero, yAxis), 0.0f);
+}
+
+TEST(Vector2, SignedAngle)
+{
+	agmath::Vector2 xAxis{ 1.0f, 0.0f };
+	agmath::Vector2 yAxis{ 0.0f, 1.0f };
+	agmath::Vector2 negYAxis{ 0.0f, -1.0f };
+	agmath::Vector2 negXAxis{ -1.0f, 0.0f };
+	agmath::Vector2 zero;
 
 	EXPECT_NEAR(agmath::SignedAngle(xAxis, yAxis), 90.0f, 1e-4f);
 	EXPECT_NEAR(agmath::SignedAngle(xAxis, negYAxis), -90.0f, 1e-4f);
