@@ -16,6 +16,7 @@ set(TEST_SOURCES
     utilities_test.cpp
     vector2_test.cpp
     vector2int_test.cpp
+    vector3_test.cpp
 )
 
 add_executable(agmath_tests ${TEST_SOURCES})
