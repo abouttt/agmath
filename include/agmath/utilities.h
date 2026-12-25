@@ -40,7 +40,7 @@ inline constexpr T Max3(T a, T b, T c) noexcept
 template <typename T>
 inline constexpr T Sign(T x) noexcept
 {
-	return (x > T(0)) - (x < T(0));
+	return (x > T(0)) ? T(1) : ((x < T(0)) ? T(-1) : T(0));
 }
 
 template <typename T>
