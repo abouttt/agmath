@@ -179,10 +179,10 @@ struct Vector2
 		return agmath::Max(x, y);
 	}
 
-	constexpr void Set(float newX, float newY) noexcept
+	constexpr void Set(float x, float y) noexcept
 	{
-		x = newX;
-		y = newY;
+		this->x = x;
+		this->y = y;
 	}
 
 	constexpr bool IsNearlyEqual(const Vector2& other) const noexcept
