@@ -148,8 +148,14 @@ inline constexpr float InverseLerp(float a, float b, float value) noexcept
 
 inline constexpr float Remap(float value, float oldMin, float oldMax, float newMin, float newMax) noexcept
 {
-	float t = InverseLerp(oldMin, oldMax, value);
+	float t = (oldMax != oldMin) ? (value - oldMin) / (oldMax - oldMin) : 0.0f;
 	return Lerp(newMin, newMax, t);
+}
+
+inline constexpr float RemapUnclamped(float value, float oldMin, float oldMax, float newMin, float newMax) noexcept
+{
+	float t = (oldMax != oldMin) ? (value - oldMin) / (oldMax - oldMin) : 0.0f;
+	return LerpUnclamped(newMin, newMax, t);
 }
 
 inline constexpr float MoveTowards(float current, float target, float maxDelta) noexcept
