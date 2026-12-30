@@ -159,10 +159,10 @@ struct Vector2Int
 		return agmath::Max(x, y);
 	}
 
-	constexpr void Set(int x, int y) noexcept
+	constexpr void Set(int newX, int newY) noexcept
 	{
-		this->x = x;
-		this->y = y;
+		x = newX;
+		y = newY;
 	}
 };
 

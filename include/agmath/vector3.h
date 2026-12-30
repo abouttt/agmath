@@ -190,11 +190,11 @@ struct Vector3
 		return agmath::Max3(x, y, z);
 	}
 
-	constexpr void Set(float x, float y, float z) noexcept
+	constexpr void Set(float newX, float newY, float newZ) noexcept
 	{
-		this->x = x;
-		this->y = y;
-		this->z = z;
+		x = newX;
+		y = newY;
+		z = newZ;
 	}
 
 	constexpr bool IsNearlyEqual(const Vector3& other) const noexcept

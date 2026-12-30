@@ -193,12 +193,12 @@ struct Vector4
 		return agmath::Max(agmath::Max(x, y), agmath::Max(z, w));
 	}
 
-	constexpr void Set(float x, float y, float z, float w) noexcept
+	constexpr void Set(float newX, float newY, float newZ, float newW) noexcept
 	{
-		this->x = x;
-		this->y = y;
-		this->z = z;
-		this->w = w;
+		x = newX;
+		y = newY;
+		z = newZ;
+		w = newW;
 	}
 
 	constexpr bool IsNearlyEqual(const Vector4& other) const noexcept

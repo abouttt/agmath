@@ -171,11 +171,11 @@ struct Vector3Int
 		return agmath::Max3(x, y, z);
 	}
 
-	constexpr void Set(int x, int y, int z) noexcept
+	constexpr void Set(int newX, int newY, int newZ) noexcept
 	{
-		this->x = x;
-		this->y = y;
-		this->z = z;
+		x = newX;
+		y = newY;
+		z = newZ;
 	}
 };
 
