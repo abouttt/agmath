@@ -200,7 +200,10 @@ inline constexpr Vector3Int Cross(const Vector3Int& a, const Vector3Int& b) noex
 
 inline float Distance(const Vector3Int& a, const Vector3Int& b) noexcept
 {
-	return (a - b).Length();
+	double dx = static_cast<double>(a.x) - b.x;
+	double dy = static_cast<double>(a.y) - b.y;
+	double dz = static_cast<double>(a.z) - b.z;
+	return static_cast<float>(agmath::Sqrt(dx * dx + dy * dy + dz * dz));
 }
 
 inline constexpr int DistanceSquared(const Vector3Int& a, const Vector3Int& b) noexcept

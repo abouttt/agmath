@@ -185,7 +185,9 @@ inline constexpr int Cross(const Vector2Int& a, const Vector2Int& b) noexcept
 
 inline float Distance(const Vector2Int& a, const Vector2Int& b) noexcept
 {
-	return (a - b).Length();
+	double dx = static_cast<double>(a.x) - b.x;
+	double dy = static_cast<double>(a.y) - b.y;
+	return static_cast<float>(agmath::Sqrt(dx * dx + dy * dy));
 }
 
 inline constexpr int DistanceSquared(const Vector2Int& a, const Vector2Int& b) noexcept
