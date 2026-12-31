@@ -263,14 +263,14 @@ inline constexpr Vector4 Clamp(const Vector4& v, const Vector4& min, const Vecto
 
 inline Vector4 ClampLength(const Vector4& v, float maxLength) noexcept
 {
-	float len = v.Length();
+	float lenSq = v.LengthSquared();
 
-	if (len <= maxLength)
+	if (lenSq <= maxLength * maxLength)
 	{
 		return v;
 	}
 
-	return v * (maxLength / len);
+	return v * (maxLength * agmath::InvSqrt(lenSq));
 }
 
 inline constexpr Vector4 Lerp(const Vector4& a, const Vector4& b, float t) noexcept

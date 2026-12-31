@@ -300,14 +300,14 @@ inline constexpr Vector3 Clamp(const Vector3& v, const Vector3& min, const Vecto
 
 inline Vector3 ClampLength(const Vector3& v, float maxLength) noexcept
 {
-	float len = v.Length();
+	float lenSq = v.LengthSquared();
 
-	if (len <= maxLength)
+	if (lenSq <= maxLength * maxLength)
 	{
 		return v;
 	}
 
-	return v * (maxLength / len);
+	return v * (maxLength * agmath::InvSqrt(lenSq));
 }
 
 inline float Angle(const Vector3& a, const Vector3& b) noexcept

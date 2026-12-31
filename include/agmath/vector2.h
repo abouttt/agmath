@@ -271,14 +271,14 @@ inline constexpr Vector2 Clamp(const Vector2& v, const Vector2& min, const Vecto
 
 inline Vector2 ClampLength(const Vector2& v, float maxLength) noexcept
 {
-	float len = v.Length();
+	float lenSq = v.LengthSquared();
 
-	if (len <= maxLength)
+	if (lenSq <= maxLength * maxLength)
 	{
 		return v;
 	}
 
-	return v * (maxLength / len);
+	return v * (maxLength * agmath::InvSqrt(lenSq));
 }
 
 inline float Angle(const Vector2& a, const Vector2& b) noexcept
