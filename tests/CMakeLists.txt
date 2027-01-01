@@ -19,6 +19,7 @@ set(TEST_SOURCES
     vector3_test.cpp
     vector3int_test.cpp
     vector4_test.cpp
+    quaternion_test.cpp
 )
 
 add_executable(agmath_tests ${TEST_SOURCES})
