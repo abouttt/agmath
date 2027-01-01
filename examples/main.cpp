@@ -1,105 +1,75 @@
 #include <iostream>
-#include <agmath/vector4.h>
+#include <agmath/quaternion.h>
+#include <agmath/vector3.h>
 
 int main()
 {
-	agmath::Vector4 a{ 1.0f, 2.0f, 3.0f, 4.0f };
-	agmath::Vector4 b{ 5.0f, 6.0f, 7.0f, 8.0f };
-	agmath::Vector4 zero;
-	std::cout << "a = (" << a.x << ", " << a.y << ", " << a.z << ", " << a.w << ")\n";
-	std::cout << "zero = (" << zero.x << ", " << zero.y << ", " << zero.z << ", " << zero.w << ")\n";
+	agmath::Quaternion id = agmath::Quaternion::Identity;
+	std::cout << "Identity = (" << id.x << ", " << id.y << ", " << id.z << ", " << id.w << ")\n";
 
-	std::cout << "Zero = (" << agmath::Vector4::Zero.x << ", "
-		<< agmath::Vector4::Zero.y << ", "
-		<< agmath::Vector4::Zero.z << ", "
-		<< agmath::Vector4::Zero.w << ")\n";
-	std::cout << "One = (" << agmath::Vector4::One.x << ", "
-		<< agmath::Vector4::One.y << ", "
-		<< agmath::Vector4::One.z << ", "
-		<< agmath::Vector4::One.w << ")\n";
+	agmath::Quaternion q90 = agmath::AngleAxis(90.0f, agmath::Vector3::Forward);
+	std::cout << "AngleAxis(90, Z) = (" << q90.x << ", " << q90.y << ", " << q90.z << ", " << q90.w << ")\n";
 
-	agmath::Vector4 sum = a + b;
-	std::cout << "a + b = (" << sum.x << ", " << sum.y << ", " << sum.z << ", " << sum.w << ")\n";
+	agmath::Quaternion euler = agmath::Euler(30.0f, 45.0f, 60.0f);
+	std::cout << "Euler(30, 45, 60) = (" << euler.x << ", " << euler.y << ", " << euler.z << ", " << euler.w << ")\n";
 
-	agmath::Vector4 scaled = a * 2.0f;
-	std::cout << "a * 2 = (" << scaled.x << ", " << scaled.y << ", " << scaled.z << ", " << scaled.w << ")\n";
+	agmath::Vector3 v = agmath::Vector3::Right;
+	agmath::Vector3 rotated = q90 * v;
+	std::cout << "q90 * Right = (" << rotated.x << ", " << rotated.y << ", " << rotated.z << ")\n";
 
-	agmath::Vector4 neg = -a;
-	std::cout << "-a = (" << neg.x << ", " << neg.y << ", " << neg.z << ", " << neg.w << ")\n";
+	agmath::Quaternion qx = agmath::AngleAxis(90.0f, agmath::Vector3::Right);
+	agmath::Quaternion qz = agmath::AngleAxis(90.0f, agmath::Vector3::Forward);
 
-	agmath::Vector4 v{ 10.0f, 20.0f, 30.0f, 40.0f };
-	v -= agmath::Vector4{ 1.0f, 2.0f, 3.0f, 4.0f };
-	std::cout << "v -= (1,2,3,4) = (" << v.x << ", " << v.y << ", " << v.z << ", " << v.w << ")\n";
+	agmath::Vector3 v1 = (qz * qx) * agmath::Vector3::Up;
+	agmath::Vector3 v2 = (qx * qz) * agmath::Vector3::Up;
+	std::cout << "(qz * qx) * Up = (" << v1.x << ", " << v1.y << ", " << v1.z << ")\n";
+	std::cout << "(qx * qz) * Up = (" << v2.x << ", " << v2.y << ", " << v2.z << ")\n";
 
-	agmath::Vector4 e{ 1.0f, 2.0f, 3.0f, 4.0f };
-	e[3] = 100.0f;
-	std::cout << "e[3]=100 → e = (" << e.x << ", " << e.y << ", " << e.z << ", " << e.w << ")\n";
+	std::cout << "Length(Identity) = " << id.Length() << '\n';
+	std::cout << "IsNormalized = " << q90.IsNormalized() << '\n';
 
-	agmath::Vector4 n{ 1.0f, 2.0f, 2.0f, 0.0f };
-	std::cout << "Length(1,2,2,0) = " << n.Length() << '\n';
-	std::cout << "LengthSquared(1,2,2,0) = " << n.LengthSquared() << '\n';
+	agmath::Quaternion q45 = agmath::AngleAxis(45.0f, agmath::Vector3::Forward);
+	std::cout << "Angle(id, q90) = " << agmath::Angle(id, q90) << '\n';
+	std::cout << "Angle(id, q45) = " << agmath::Angle(id, q45) << '\n';
 
-	agmath::Vector4 normalized = n.GetNormalized();
-	std::cout << "Normalized = (" << normalized.x << ", "
-		<< normalized.y << ", "
-		<< normalized.z << ", "
-		<< normalized.w << ")\n";
-	std::cout << "IsNormalized = " << normalized.IsNormalized() << '\n';
+	agmath::Quaternion q270 = agmath::AngleAxis(270.0f, agmath::Vector3::Forward);
+	float angle;
+	agmath::Vector3 axis;
+	q270.ToAngleAxis(angle, axis);
+	std::cout << "ToAngleAxis(270 deg Z) -> angle = " << angle << ", axis = (" << axis.x << ", " << axis.y << ", " << axis.z << ")\n";
 
-	std::cout << "a == a = " << (a == a) << '\n';
-	std::cout << "IsNearlyEqual  = " << a.IsNearlyEqual(a) << '\n';
-	std::cout << "IsNearlyZero = " << a.IsNearlyZero() << '\n';
+	agmath::Vector3 e = euler.ToEulerAngles();
+	std::cout << "ToEulerAngles -> (" << e.x << ", " << e.y << ", " << e.z << ")\n";
 
-	agmath::Vector4 absV = agmath::Vector4{ -1.0f, -2.0f, -3.0f, -4.0f }.GetAbs();
-	std::cout << "GetAbs(-1,-2,-3,-4) = (" << absV.x << ", " << absV.y << ", " << absV.z << ", " << absV.w << ")\n";
+	agmath::Quaternion fromTo = agmath::FromToRotation(agmath::Vector3::Right, agmath::Vector3::Up);
+	agmath::Vector3 rotatedFromTo = fromTo * agmath::Vector3::Right;
+	std::cout << "FromToRotation(Right, Up) * Right = (" << rotatedFromTo.x << ", " << rotatedFromTo.y << ", " << rotatedFromTo.z << ")\n";
 
-	std::cout << "Dot(a, b) = " << agmath::Dot(a, b) << '\n';
+	agmath::Quaternion look = agmath::LookRotation(agmath::Vector3::Right, agmath::Vector3::Up);
+	agmath::Vector3 lookForward = look * agmath::Vector3::Forward;
+	std::cout << "LookRotation(Right, Up) * Forward = (" << lookForward.x << ", " << lookForward.y << ", " << lookForward.z << ")\n";
 
-	std::cout << "Distance(a, b) = " << agmath::Distance(a, b) << '\n';
+	agmath::Quaternion inv = agmath::Inverse(q90);
+	agmath::Quaternion product = q90 * inv;
+	std::cout << "q90 * Inverse(q90) is Identity: " << product.IsSameRotation(id) << '\n';
 
-	agmath::Vector4 onto{ 1.0f, 0.0f, 0.0f, 0.0f };
-	agmath::Vector4 projected = agmath::Project(a, onto);
-	std::cout << "Project(a, X) = (" << projected.x << ", "
-		<< projected.y << ", "
-		<< projected.z << ", "
-		<< projected.w << ")\n";
+	agmath::Quaternion lerpMid = agmath::Lerp(id, q90, 0.5f);
+	agmath::Quaternion slerpMid = agmath::Slerp(id, q90, 0.5f);
+	std::cout << "Lerp(id, q90, 0.5)  is 45 deg: " << lerpMid.IsSameRotation(q45) << '\n';
+	std::cout << "Slerp(id, q90, 0.5) is 45 deg: " << slerpMid.IsSameRotation(q45) << '\n';
 
-	agmath::Vector4 p{ 1.0f, 5.0f, 3.0f, 7.0f };
-	agmath::Vector4 q{ 3.0f, 2.0f, 6.0f, 4.0f };
+	agmath::Quaternion partial = agmath::RotateTowards(id, q90, 30.0f);
+	std::cout << "RotateTowards(id, q90, 30) = " << agmath::Angle(id, partial) << " deg from identity\n";
 
-	agmath::Vector4 minV = agmath::Min(p, q);
-	std::cout << "Min = (" << minV.x << ", " << minV.y << ", " << minV.z << ", " << minV.w << ")\n";
+	agmath::Quaternion reached = agmath::RotateTowards(id, q90, 1000.0f);
+	std::cout << "RotateTowards(id, q90, 1000) is q90: " << reached.IsSameRotation(q90) << '\n';
 
-	agmath::Vector4 maxV = agmath::Max(p, q);
-	std::cout << "Max = (" << maxV.x << ", " << maxV.y << ", " << maxV.z << ", " << maxV.w << ")\n";
-
-	agmath::Vector4 clamped = agmath::Clamp(
-		agmath::Vector4{ 5.0f, -1.0f, 2.0f, 8.0f },
-		agmath::Vector4{ 0.0f, 0.0f, 0.0f, 0.0f },
-		agmath::Vector4{ 3.0f, 3.0f, 3.0f, 3.0f });
-	std::cout << "Clamp = (" << clamped.x << ", " << clamped.y << ", " << clamped.z << ", " << clamped.w << ")\n";
-
-	agmath::Vector4 big{ 3.0f, 4.0f, 0.0f, 0.0f };
-	agmath::Vector4 limited = agmath::ClampLength(big, 2.5f);
-	std::cout << "ClampLength((3,4,0,0), 2.5) = (" << limited.x << ", " << limited.y << ", " << limited.z << ", " << limited.w << ")\n";
-
-	agmath::Vector4 lerped = agmath::Lerp(a, b, 0.5f);
-	std::cout << "Lerp(a, b, 0.5) = (" << lerped.x << ", " << lerped.y << ", " << lerped.z << ", " << lerped.w << ")\n";
-
-	agmath::Vector4 moved = agmath::MoveTowards(a, b, 1.0f);
-	std::cout << "MoveTowards(a, b, 1) = (" << moved.x << ", " << moved.y << ", " << moved.z << ", " << moved.w << ")\n";
-
-	agmath::Vector4 s;
-	s.Set(7.0f, 8.0f, 9.0f, 10.0f);
-	std::cout << "Set(7,8,9,10) = (" << s.x << ", " << s.y << ", " << s.z << ", " << s.w << ")\n";
-
-	agmath::Vector4 point{ 10.0f, 20.0f, 30.0f, 1.0f };
-	agmath::Vector4 direction{ 1.0f, 0.0f, 0.0f, 0.0f };
-	std::cout << "point (homogeneous) = (" << point.x << ", " << point.y << ", " << point.z << ", " << point.w << ")\n";
-	std::cout << "direction (homogeneous) = (" << direction.x << ", " << direction.y << ", " << direction.z << ", " << direction.w << ")\n";
-
-	agmath::Vector4 color{ 0.2f, 0.4f, 0.8f, 1.0f };
-	std::cout << "RGBA color = (" << color.x << ", " << color.y << ", " << color.z << ", " << color.w << ")\n";
+	agmath::Vector3 axisX = q90.GetAxisX();
+	agmath::Vector3 axisY = q90.GetAxisY();
+	agmath::Vector3 axisZ = q90.GetAxisZ();
+	std::cout << "q90 axes: X=(" << axisX.x << "," << axisX.y << "," << axisX.z << "), "
+		<< "Y=(" << axisY.x << "," << axisY.y << "," << axisY.z << "), "
+		<< "Z=(" << axisZ.x << "," << axisZ.y << "," << axisZ.z << ")\n";
 
 	return 0;
 }
