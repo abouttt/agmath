@@ -153,7 +153,7 @@ struct Quaternion
 
 	float Length() const noexcept
 	{
-		return agmath::Sqrt(LengthSquared());
+		return agmath::Sqrt(x * x + y * y + z * z + w * w);
 	}
 
 	constexpr float LengthSquared() const noexcept
